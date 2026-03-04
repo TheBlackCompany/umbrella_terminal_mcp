@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "umbrella-terminal"
+version = "0.1.0"
+description = "MCP server for Colorado legislative intelligence"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "The Black Company" }
+]
+keywords = ["mcp", "legislative", "colorado", "civic", "accountability"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "mcp>=1.0.0",
+    "fastmcp>=0.1.0",
+    "httpx>=0.25.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+direct = [
+    # Direct mode dependencies (development only)
+    "neo4j>=5.0.0",
+    "voyageai>=0.2.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+umbrella-terminal = "umbrella_terminal.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/TheBlackCompany/umbrella_terminal"
+Repository = "https://github.com/TheBlackCompany/umbrella_terminal"
+Issues = "https://github.com/TheBlackCompany/umbrella_terminal/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["umbrella_terminal"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W"]
+ignore = ["E501"]  # Line too long - let black handle it
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
